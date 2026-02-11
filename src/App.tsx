@@ -1,7 +1,7 @@
 import "./styles/theme.css";
 import "./styles/global.css";
 
-import { TaskContextProvider } from "./contexts/TaskContext/useTaskContext.ts";
+import { TaskContextProvider } from "./contexts/TaskContext/TaskContextProvider.tsx";
 
 import { HomePage } from "./pages/Home";
 
