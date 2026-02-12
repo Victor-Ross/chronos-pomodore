@@ -4,12 +4,14 @@ import { initialTaskState } from "./initialTaskState";
 
 import type { TaskStateModel } from "../../models/TaskStateModel";
 
+import type { TaskActionModel } from "./taskActions";
+
 type TaskContextProps = {
   state: TaskStateModel;
-  setState: Dispatch<React.SetStateAction<TaskStateModel>>;
+  dispatch: Dispatch<TaskActionModel>;
 };
 
 export const TaskContext = createContext<TaskContextProps>({
   state: initialTaskState,
-  setState: () => {},
+  dispatch: () => {},
 });

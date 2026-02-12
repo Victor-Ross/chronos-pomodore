@@ -1,5 +1,5 @@
-import { PlayCircleIcon, StopCircleIcon } from "lucide-react";
 import { useRef, type FormEvent } from "react";
+import { PlayCircleIcon, StopCircleIcon } from "lucide-react";
 
 import { useTaskContext } from "../../contexts/TaskContext/useTaskContext";
 
@@ -9,17 +9,16 @@ import { DefaultButton } from "../DefaultButton";
 
 import type { TaskModel } from "../../models/TaskModel";
 
-import { getNextCycle } from "../../utils/getNextCycle";
+import { TaskActionTypes } from "../../contexts/TaskContext/taskActions";
+
 import { getNextCycleType } from "../../utils/getNextCycleType";
-import { formattedSecondsToMinutes } from "../../utils/formatSecondsToMinutes";
 
 export function MainForm() {
-  const { state, setState } = useTaskContext();
+  const { state, dispatch } = useTaskContext();
 
   const taskNameInput = useRef<HTMLInputElement>(null);
 
-  const nextCycle = getNextCycle(state.currentCycle);
-  const nextCycleType = getNextCycleType(nextCycle);
+  const nextCycleType = getNextCycleType(state.currentCycle);
 
   function handleCreateNewTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,30 +42,11 @@ export function MainForm() {
       type: nextCycleType,
     };
 
-    const secondsRemaining = newTask.duration * 60;
-
-    setState((prevState) => {
-      return {
-        ...prevState,
-        config: { ...prevState.config },
-        activeTask: newTask,
-        currentCycle: nextCycle,
-        secondsRemaining,
-        formattedSecondsRemaining: formattedSecondsToMinutes(secondsRemaining),
-        tasks: [...prevState.tasks, newTask],
-      };
-    });
+    dispatch({ type: TaskActionTypes.START_TASK, payload: newTask });
   }
 
   function handleInterruptTask() {
-    setState((prevState) => {
-      return {
-        ...prevState,
-        activeTask: null,
-        secondsRemaining: 0,
-        formattedSecondsRemaining: "00:00",
-      };
-    });
+    dispatch({ type: TaskActionTypes.INTERRUPT_TASK });
   }
 
   return (
