@@ -3,6 +3,7 @@ import { PlayCircleIcon, StopCircleIcon } from "lucide-react";
 
 import { useTaskContext } from "../../contexts/TaskContext/useTaskContext";
 
+import { Tips } from "../tips";
 import { Cycles } from "../Cycles";
 import { DefaultInput } from "../DefaultInput";
 import { DefaultButton } from "../DefaultButton";
@@ -11,6 +12,7 @@ import type { TaskModel } from "../../models/TaskModel";
 
 import { TaskActionTypes } from "../../contexts/TaskContext/taskActions";
 
+import { getNextCycle } from "../../utils/getNextCycle";
 import { getNextCycleType } from "../../utils/getNextCycleType";
 
 export function MainForm() {
@@ -18,7 +20,8 @@ export function MainForm() {
 
   const taskNameInput = useRef<HTMLInputElement>(null);
 
-  const nextCycleType = getNextCycleType(state.currentCycle);
+  const nextCycle = getNextCycle(state.currentCycle);
+  const nextCycleType = getNextCycleType(nextCycle);
 
   function handleCreateNewTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -63,15 +66,15 @@ export function MainForm() {
         />
       </div>
 
+      <div className="formRow">
+        <Tips />
+      </div>
+
       {state.currentCycle > 0 && (
         <div className="formRow">
-          <p>Lorem ipsum dolor sit amet.</p>
+          <Cycles />
         </div>
       )}
-
-      <div className="formRow">
-        <Cycles />
-      </div>
 
       <div className="formRow">
         {!state.activeTask && (
