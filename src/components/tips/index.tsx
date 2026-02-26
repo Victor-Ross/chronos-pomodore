@@ -14,9 +14,9 @@ export function Tips() {
   };
 
   const tipsForNoActiveTask = {
-    workTime: <span>Próximo ciclo é de {state.config.workTime}</span>,
+    workTime: <span>Próximo ciclo é de {state.config.workTime} min</span>,
     shortBreakTime: (
-      <span>Próximo ciclo é de {state.config.shortBreakTime}</span>
+      <span>Próximo ciclo é de {state.config.shortBreakTime} min</span>
     ),
     longBreakTime: <span>Próximo descanso será longo</span>,
   };

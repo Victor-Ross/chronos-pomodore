@@ -3,12 +3,16 @@ import "./styles/global.css";
 
 import { TaskContextProvider } from "./contexts/TaskContext/TaskContextProvider.tsx";
 
-import { HomePage } from "./pages/Home";
+import { MessagesContainer } from "./components/MessagesContainer/index.tsx";
+
+import { MainRouter } from "./routers/MainRouter/index.tsx";
 
 export function App() {
   return (
     <TaskContextProvider>
-      <HomePage />
+      <MessagesContainer>
+        <MainRouter />
+      </MessagesContainer>
     </TaskContextProvider>
   );
 }
