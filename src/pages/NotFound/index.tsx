@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 import { Heading } from "../../components/Heading";
 import { Container } from "../../components/Container";
 import { RouterLink } from "../../components/RouterLink";
@@ -5,6 +7,10 @@ import { GenericHtml } from "../../components/GenericHtml";
 import { MainTemplate } from "../../templates/MainTemplate";
 
 export function NotFound() {
+  useEffect(() => {
+    document.title = "Página não encontrada - Chronos Pomodoro";
+  }, []);
+
   return (
     <MainTemplate>
       <Container>

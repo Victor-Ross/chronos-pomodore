@@ -57,6 +57,10 @@ export function HistoryPage() {
   }
 
   useEffect(() => {
+    document.title = "Histórico - Chronos Pomodoro";
+  }, []);
+
+  useEffect(() => {
     setSortTasksOptions((prevState) => ({
       ...prevState,
       tasks: sortTasks({
@@ -73,6 +77,12 @@ export function HistoryPage() {
       setConfirmClearHistory(false);
     }
   }, [confirmClearHistory, dispatch]);
+
+  useEffect(() => {
+    return () => {
+      showMessage.dismiss();
+    };
+  }, []);
 
   return (
     <MainTemplate>
