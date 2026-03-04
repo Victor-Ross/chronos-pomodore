@@ -67,7 +67,6 @@ export function MainForm() {
           type="text"
           labelText="task"
           placeholder="Digite algo"
-          //@ts-expect-error problem with typing
           ref={taskNameInput}
           disabled={!!state.activeTask}
           defaultValue={lastTaskName}
